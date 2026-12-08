@@ -19,8 +19,8 @@ func _on_maze_2d_generated(tilemap: TileMapLayer) -> void:
 			new_hedge.position = Vector3i(cell.x, 0, cell.y)
 			$Hedges.add_child(new_hedge)
 		elif current_tile == Vector2i(1,0) and !player_spawned:
-			print(cell)
 			var player: CharacterBody3D = player_scene.instantiate()
 			player.position = Vector3i(cell.x, 1, cell.y)
 			call_deferred("add_child", player)
 			player_spawned = true
+			$Floor/Hole.global_position = Vector3i(cell.x, 0, cell.y)

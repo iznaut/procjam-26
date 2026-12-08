@@ -38,4 +38,9 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Floor/StaticBody3D" unique_id=261771263]
 shape = SubResource("BoxShape3D_1nuxl")
 
+[node name="Hole" type="CSGCylinder3D" parent="Floor" unique_id=1722974211]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+operation = 2
+radius = 1.0
+
 [connection signal="generated" from="Maze2D" to="." method="_on_maze_2d_generated"]
