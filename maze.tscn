@@ -1,50 +1,41 @@
 [gd_scene format=3 uid="uid://cb5ne8gesnx62"]
 
-[ext_resource type="Script" uid="uid://c2slhx0vddy70" path="res://maze.gd" id="1_dj01w"]
+[ext_resource type="Script" uid="uid://c2slhx0vddy70" path="res://maze2d.gd" id="1_dj01w"]
+[ext_resource type="Script" uid="uid://drvcwsrhw53q7" path="res://maze3d.gd" id="1_u11kd"]
+[ext_resource type="PackedScene" uid="uid://yopd4gg0lakh" path="res://hedge.tscn" id="2_1nuxl"]
 [ext_resource type="Texture2D" uid="uid://bdi8iq2gjowty" path="res://tiles.png" id="2_h41xc"]
-[ext_resource type="Script" uid="uid://bmi65dk58wy83" path="res://character_body_3d.gd" id="3_u11kd"]
+[ext_resource type="PackedScene" uid="uid://dvpouyhfs04sc" path="res://player.tscn" id="2_ugm30"]
 
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_u11kd"]
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_h41xc"]
 texture = ExtResource("2_h41xc")
 texture_region_size = Vector2i(50, 50)
 0:0/0 = 0
 1:0/0 = 0
 
-[sub_resource type="TileSet" id="TileSet_plcme"]
+[sub_resource type="TileSet" id="TileSet_u11kd"]
 tile_size = Vector2i(50, 50)
-sources/1 = SubResource("TileSetAtlasSource_u11kd")
+sources/1 = SubResource("TileSetAtlasSource_h41xc")
 
-[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_46p2u"]
+[sub_resource type="BoxShape3D" id="BoxShape3D_1nuxl"]
 
-[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_46p2u"]
+[node name="Maze3D" type="Node3D" unique_id=206872123]
+script = ExtResource("1_u11kd")
+player_scene = ExtResource("2_ugm30")
+hedge_scene = ExtResource("2_1nuxl")
 
-[sub_resource type="WorldBoundaryShape3D" id="WorldBoundaryShape3D_46p2u"]
-
-[node name="Maze" type="Node2D" unique_id=1116518400]
+[node name="Maze2D" type="TileMapLayer" parent="." unique_id=1735126734]
+visible = false
+tile_set = SubResource("TileSet_u11kd")
 script = ExtResource("1_dj01w")
 
-[node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=1271881107]
-position = Vector2(1, 0)
-tile_set = SubResource("TileSet_plcme")
+[node name="Hedges" type="Node3D" parent="." unique_id=828719223]
 
-[node name="CharacterBody3D" type="CharacterBody3D" parent="." unique_id=1485809234]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1105283, 0)
-script = ExtResource("3_u11kd")
+[node name="Floor" type="CSGBox3D" parent="." unique_id=1377637972]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="CharacterBody3D" unique_id=1950295836]
-shape = SubResource("CapsuleShape3D_46p2u")
-debug_color = Color(0, 0.6, 0.69803923, 0.8784314)
+[node name="StaticBody3D" type="StaticBody3D" parent="Floor" unique_id=1734404600]
 
-[node name="Camera3D" type="Camera3D" parent="CharacterBody3D" unique_id=875695387]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6004752, 0)
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor/StaticBody3D" unique_id=261771263]
+shape = SubResource("BoxShape3D_1nuxl")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=299288099]
-physics_material_override = SubResource("PhysicsMaterial_46p2u")
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=524663829]
-transform = Transform3D(3.47, 0, 0, 0, 3.47, 0, 0, 0, 3.47, 0, 0, 0)
-shape = SubResource("WorldBoundaryShape3D_46p2u")
-
-[node name="OmniLight3D" type="OmniLight3D" parent="." unique_id=379603757]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 10, 0)
-omni_range = 78.909
+[connection signal="generated" from="Maze2D" to="." method="_on_maze_2d_generated"]

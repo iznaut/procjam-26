@@ -5,9 +5,18 @@
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_7i634"]
 albedo_texture = ExtResource("1_nduts")
 
-[node name="Node3D" type="Node3D" unique_id=98204028]
+[sub_resource type="BoxShape3D" id="BoxShape3D_x56do"]
+size = Vector3(0.75, 1.5, 0.75)
+
+[node name="Hedge" type="Node3D" unique_id=98204028]
 
 [node name="CSGBox3D" type="CSGBox3D" parent="." unique_id=1537755795]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
 material_override = SubResource("StandardMaterial3D_7i634")
 size = Vector3(1, 2, 1)
+
+[node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=1671493415]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=758954193]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("BoxShape3D_x56do")

@@ -1,27 +1,11 @@
 [gd_scene format=3 uid="uid://dt5wee57rb1ky"]
 
-[ext_resource type="Script" uid="uid://drvcwsrhw53q7" path="res://main.gd" id="1_0xm2m"]
 [ext_resource type="PackedScene" uid="uid://cb5ne8gesnx62" path="res://maze.tscn" id="1_ig7tw"]
-[ext_resource type="PackedScene" uid="uid://yopd4gg0lakh" path="res://hedge.tscn" id="2_h2yge"]
-
-[sub_resource type="Environment" id="Environment_1bvp3"]
-reflected_light_source = 1
 
 [node name="Main" type="Node3D" unique_id=314745507]
-script = ExtResource("1_0xm2m")
-hedge = ExtResource("2_h2yge")
 
-[node name="Maze2D" parent="." unique_id=1116518400 instance=ExtResource("1_ig7tw")]
-visible = false
+[node name="OmniLight3D" type="OmniLight3D" parent="." unique_id=281125617]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 10, 0)
+omni_range = 78.909
 
-[node name="Hedges" type="Node3D" parent="." unique_id=1488106885]
-
-[node name="Floor" type="CSGBox3D" parent="." unique_id=238512484]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, 0)
-size = Vector3(50, 1, 50)
-
-[node name="Camera3D" type="Camera3D" parent="." unique_id=869483492]
-transform = Transform3D(-0.78800946, 0.56022966, -0.2553113, 0, 0.41469318, 0.9099613, 0.6156632, 0.7170581, -0.32678214, 3.6952944, 19.332561, -9.8064375)
-environment = SubResource("Environment_1bvp3")
-
-[connection signal="generated" from="Maze2D" to="." method="_on_maze_generated"]
+[node name="Maze" parent="." unique_id=206872123 instance=ExtResource("1_ig7tw")]

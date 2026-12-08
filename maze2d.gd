@@ -1,12 +1,11 @@
-extends Node
+extends TileMapLayer
 
-signal generated(tilemap)
+signal generated(tilemap: TileMapLayer)
 
 var maze_width: int = 23
 var maze_height: int = 13
 var maze: Array = [] # empty maze of all walls
 var cells: Array = [] # cells we're tracking
-@onready var tilemap := $TileMapLayer
 
 
 # Called when the node enters the scene tree for the first time.
@@ -26,7 +25,7 @@ func gen():
 	carve()
 	set_map_tiles()
 
-	generated.emit(tilemap)
+	generated.emit(self)
 
 
 func carve():
@@ -103,4 +102,4 @@ func set_map_tiles():
 
 
 func set_cell_tile(x, y, i):
-	tilemap.set_cell(Vector2(x, y), 1, Vector2(i, 0))
+	set_cell(Vector2(x, y), 1, Vector2(i, 0))
