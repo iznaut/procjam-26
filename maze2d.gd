@@ -1,3 +1,4 @@
+@tool
 extends TileMapLayer
 
 signal generated(tilemap: TileMapLayer)

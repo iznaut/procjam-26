@@ -9,3 +9,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 10, 0)
 omni_range = 78.909
 
 [node name="Maze" parent="." unique_id=206872123 instance=ExtResource("1_ig7tw")]
+
+[node name="Maze2" parent="." unique_id=2075208328 instance=ExtResource("1_ig7tw")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -10, 0)
