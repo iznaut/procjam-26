@@ -1,8 +1,11 @@
 [gd_scene format=3 uid="uid://dt5wee57rb1ky"]
 
+[ext_resource type="Script" uid="uid://db8evxelihvhl" path="res://main.gd" id="1_0xm2m"]
 [ext_resource type="PackedScene" uid="uid://cb5ne8gesnx62" path="res://maze.tscn" id="1_ig7tw"]
 
 [node name="Main" type="Node3D" unique_id=314745507]
+script = ExtResource("1_0xm2m")
+maze_scene = ExtResource("1_ig7tw")
 
 [node name="OmniLight3D" type="OmniLight3D" parent="." unique_id=281125617]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 10, 0)
@@ -10,5 +13,14 @@ omni_range = 78.909
 
 [node name="Maze" parent="." unique_id=206872123 instance=ExtResource("1_ig7tw")]
 
-[node name="Maze2" parent="." unique_id=2075208328 instance=ExtResource("1_ig7tw")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -10, 0)
+[node name="Control" type="Control" parent="." unique_id=400725687]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Label" type="Label" parent="Control" unique_id=1270968881]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+text = "mazes cleared: 0"

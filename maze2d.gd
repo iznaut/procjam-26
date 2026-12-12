@@ -36,7 +36,7 @@ func carve():
 	# we're working with
 	var dx = [-2,2,0,0]
 	var dy = [0,0,-2,2]
-	var op = [2,-2,2,-2]
+#	var op = [2,-2,2,-2]
 
 	# if the cell list isn't empty
 	while (cells.size() > 0): 

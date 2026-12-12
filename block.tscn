@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://dec6kf8nebddw" path="res://block.gd" id="1_xfwl5"]
 [ext_resource type="Texture2D" uid="uid://c43q0jxtbb467" path="res://icon.svg" id="2_5d32t"]
+[ext_resource type="Material" uid="uid://bybxr6584ijsm" path="res://highlight_material.tres" id="3_5d32t"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_7i634"]
 albedo_texture = ExtResource("2_5d32t")
@@ -9,9 +10,12 @@ albedo_texture = ExtResource("2_5d32t")
 [sub_resource type="BoxShape3D" id="BoxShape3D_x56do"]
 size = Vector3(0.75, 1.5, 0.75)
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_wegmk"]
+
 [node name="Block" type="Node3D" unique_id=98204028]
 script = ExtResource("1_xfwl5")
 type = 2
+highlight_material = ExtResource("3_5d32t")
 
 [node name="CSGBox3D" type="CSGBox3D" parent="." unique_id=1537755795]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
@@ -23,9 +27,29 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
 visible = false
 operation = 2
 height = 3.0
+smooth_faces = false
 
 [node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=1671493415]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=758954193]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
 shape = SubResource("BoxShape3D_x56do")
+
+[node name="Tunnel" type="StaticBody3D" parent="." unique_id=2000683697]
+visible = false
+
+[node name="TunnelShape" type="CSGTorus3D" parent="Tunnel" unique_id=649215115]
+transform = Transform3D(1, 0, 0, 0, 10, 0, 0, 0, 1, 0, -2, 0)
+
+[node name="Area3D" type="Area3D" parent="." unique_id=2014199860]
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=386649486]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, 0)
+shape = SubResource("BoxShape3D_wegmk")
+
+[node name="NextMazeSpawn" type="Marker3D" parent="." unique_id=1375412327]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -7, 0)
+
+[connection signal="body_entered" from="Area3D" to="." method="_on_area_3d_body_entered"]

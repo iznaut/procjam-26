@@ -1,6 +1,8 @@
 [gd_scene format=3 uid="uid://dvpouyhfs04sc"]
 
 [ext_resource type="Script" uid="uid://bmi65dk58wy83" path="res://character_body_3d.gd" id="1_4flbx"]
+[ext_resource type="Texture2D" uid="uid://cu5mos5xiqm14" path="res://shears.png" id="2_onrkg"]
+[ext_resource type="Script" uid="uid://b28naj2rkij4q" path="res://player_camera.gd" id="3_i3pqv"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_x56do"]
 radius = 0.25
@@ -9,7 +11,19 @@ radius = 0.25
 reflected_light_source = 1
 
 [node name="Player" type="CharacterBody3D" unique_id=258309016]
+collision_layer = 2
+collision_mask = 3
 script = ExtResource("1_4flbx")
+
+[node name="Node2D" type="Node2D" parent="." unique_id=1606280374]
+position = Vector2(312, -146.99998)
+rotation = 0.35367092
+
+[node name="Shears" type="Sprite2D" parent="Node2D" unique_id=250127849]
+position = Vector2(614, 558)
+rotation = -2.7564409
+scale = Vector2(0.40000004, 0.40000004)
+texture = ExtResource("2_onrkg")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=175027496]
 shape = SubResource("CapsuleShape3D_x56do")
@@ -17,3 +31,9 @@ shape = SubResource("CapsuleShape3D_x56do")
 [node name="Camera3D" type="Camera3D" parent="." unique_id=211597792]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
 environment = SubResource("Environment_1bvp3")
+script = ExtResource("3_i3pqv")
+
+[node name="Sprite3D" type="Sprite3D" parent="Camera3D" unique_id=246042726]
+transform = Transform3D(1.0621946e-11, -0.05, -2.1855697e-09, 0.024999999, -1.8874482e-09, 0.04330127, -0.04330127, -1.1019834e-09, 0.024999999, 0, 0, -0.3)
+visible = false
+texture = ExtResource("2_onrkg")

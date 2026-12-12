@@ -9,6 +9,7 @@ extends Node3D
 
 var player_spawned: bool = false
 
+
 func _on_maze_2d_generated(tilemap: TileMapLayer) -> void:
 	var hole_spawn_cell: Vector2i = get_random_cell_coords(tilemap, floor_tile_id)
 
@@ -20,6 +21,8 @@ func _on_maze_2d_generated(tilemap: TileMapLayer) -> void:
 		
 		if cell == hole_spawn_cell:
 			new_floor.isPassable = true
+			new_floor.hole_passed.connect(get_parent()._on_hole_passed)
+			print(new_floor.next_maze_spawn)
 	
 		var current_tile_id := tilemap.get_cell_atlas_coords(cell)
 		
@@ -30,10 +33,10 @@ func _on_maze_2d_generated(tilemap: TileMapLayer) -> void:
 			$Hedges.add_child(new_hedge)
 			
 	var player: CharacterBody3D = player_scene.instantiate()
-	var player_spawn_cell: Vector2i = get_random_cell_coords(tilemap, floor_tile_id)
+	var player_spawn_cell: Vector2i = hole_spawn_cell #get_random_cell_coords(tilemap, floor_tile_id)
 	player.position = Vector3i(player_spawn_cell.x, 1, player_spawn_cell.y)
 	call_deferred("add_child", player)
-	player_spawned = true	
+	player_spawned = true
 
 
 func get_random_cell_coords(tilemap: TileMapLayer, tile_id: Vector2i) -> Vector2i:

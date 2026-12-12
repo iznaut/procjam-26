@@ -2,6 +2,9 @@
 class_name Block
 extends Node3D
 
+signal sighted(isSighted: bool)
+signal hole_passed(next_maze_spawn_position)
+
 enum BLOCK_TYPE {
 	NONE,
 	WALL,
@@ -15,15 +18,26 @@ enum BLOCK_TYPE {
 			visible = !new_value
 		elif type == BLOCK_TYPE.FLOOR:
 			$CSGBox3D/Hole.visible = new_value
+			$Tunnel.visible = new_value
 		
 		$StaticBody3D/CollisionShape3D.disabled = new_value
 		
 		isPassable = new_value
+@export var highlight_material: Material
 
-# Called when the node enters the scene tree for the first time.
+@onready var next_maze_spawn: Vector3 = $NextMazeSpawn.global_position
+
+
 func _ready() -> void:
-	pass
+	sighted.connect(_on_sighted)
 
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	pass
+
+func _on_sighted(isSighted: bool) -> void:
+	if isSighted:
+		$CSGBox3D.material_overlay = highlight_material
+	else:
+		$CSGBox3D.material_overlay = null
+
+
+func _on_area_3d_body_entered(body: Node3D) -> void:
+	hole_passed.emit(next_maze_spawn)
